@@ -66,11 +66,16 @@ public partial class ServerForm : Form
 
     private async void ServerForm_FormClosing(object? sender, FormClosingEventArgs e)
     {
-        // Pencere kapanırken bağlı istemcilere "Sunucu kapatıldı" bilgisi gönderilir.
-        if (_server.IsRunning)
+        if (!_server.IsRunning)
         {
-            await _server.StopAsync();
+            return;
         }
+
+        // Kapanma bir kez iptal edilir; istemcilere "Sunucu kapatıldı" bilgisi gönderildikten
+        // sonra pencere tekrar kapatılır. (Aksi hâlde mesaj gitmeden uygulama sonlanabilir.)
+        e.Cancel = true;
+        await _server.StopAsync();
+        Close();
     }
 
     #endregion
