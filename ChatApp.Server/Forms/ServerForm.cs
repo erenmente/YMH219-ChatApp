@@ -130,7 +130,7 @@ public partial class ServerForm : Form
         nudPort.Enabled = !running;
         btnAnnounce.Enabled = running;
 
-        lblStatus.Text = running ? $"● Çalışıyor (port {_server.Port})" : "● Sunucu kapalı";
+        lblStatus.Text = running ? "● Çalışıyor" : "● Sunucu kapalı";
         lblStatus.ForeColor = running ? Color.Green : Color.Gray;
         UpdateClientCount();
     }

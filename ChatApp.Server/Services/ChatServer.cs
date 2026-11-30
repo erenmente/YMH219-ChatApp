@@ -78,7 +78,7 @@ public class ChatServer
     public async Task SendAnnouncementAsync(string text)
     {
         ChatMessage announcement = ChatMessage.CreateSystem($"Duyuru: {text}");
-        Log(announcement.ToDisplayString());
+        Log($"Duyuru: {text}");
         await BroadcastAsync(announcement);
     }
 
@@ -183,7 +183,7 @@ public class ChatServer
             case MessageType.Chat:
                 // Gönderen adı ve zaman sunucu tarafından belirlenir (istemci başkası gibi davranamaz).
                 ChatMessage chat = ChatMessage.CreateChat(sender.Username, message.Text);
-                Log(chat.ToDisplayString());
+                Log($"{chat.Sender}: {chat.Text}");
                 await BroadcastAsync(chat);
                 break;
 
