@@ -44,6 +44,7 @@ partial class ClientForm
         this.lblRecipient = new System.Windows.Forms.Label();
         this.txtMessage = new System.Windows.Forms.TextBox();
         this.btnSend = new System.Windows.Forms.Button();
+        this.btnSaveHistory = new System.Windows.Forms.Button();
         this.grpConnection.SuspendLayout();
         ((System.ComponentModel.ISupportInitialize)(this.nudPort)).BeginInit();
         this.SuspendLayout();
@@ -222,6 +223,17 @@ partial class ClientForm
         this.btnSend.UseVisualStyleBackColor = true;
         this.btnSend.Click += new System.EventHandler(this.btnSend_Click);
         //
+        // btnSaveHistory
+        //
+        this.btnSaveHistory.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+        this.btnSaveHistory.Location = new System.Drawing.Point(584, 440);
+        this.btnSaveHistory.Name = "btnSaveHistory";
+        this.btnSaveHistory.Size = new System.Drawing.Size(184, 30);
+        this.btnSaveHistory.TabIndex = 8;
+        this.btnSaveHistory.Text = "Geçmişi Kaydet (.txt)";
+        this.btnSaveHistory.UseVisualStyleBackColor = true;
+        this.btnSaveHistory.Click += new System.EventHandler(this.btnSaveHistory_Click);
+        //
         // ClientForm
         //
         this.AcceptButton = this.btnSend;
@@ -236,6 +248,7 @@ partial class ClientForm
         this.Controls.Add(this.lblRecipient);
         this.Controls.Add(this.txtMessage);
         this.Controls.Add(this.btnSend);
+        this.Controls.Add(this.btnSaveHistory);
         this.MinimumSize = new System.Drawing.Size(700, 420);
         this.Name = "ClientForm";
         this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
@@ -266,4 +279,5 @@ partial class ClientForm
     private System.Windows.Forms.Label lblRecipient;
     private System.Windows.Forms.TextBox txtMessage;
     private System.Windows.Forms.Button btnSend;
+    private System.Windows.Forms.Button btnSaveHistory;
 }

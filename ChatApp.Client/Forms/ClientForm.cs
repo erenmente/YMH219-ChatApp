@@ -12,6 +12,7 @@ public partial class ClientForm : Form
     private const string EveryoneItem = "(Herkes)";
 
     private readonly ChatClient _client = new();
+    private readonly ChatHistoryService _historyService = new();
 
     /// <summary>Bağlantıyı kullanıcı mı kesti? (Beklenmedik kopmalarda uyarı göstermek için.)</summary>
     private bool _userRequestedDisconnect;
@@ -102,6 +103,41 @@ public partial class ClientForm : Form
         catch (Exception ex) when (ex is IOException or ObjectDisposedException or InvalidOperationException)
         {
             ShowError($"Mesaj gönderilemedi.\n\nAyrıntı: {ex.Message}");
+        }
+    }
+
+    private void btnSaveHistory_Click(object? sender, EventArgs e)
+    {
+        if (rtbMessages.TextLength == 0)
+        {
+            ShowWarning("Kaydedilecek mesaj yok.");
+            return;
+        }
+
+        string username = txtUsername.Text.Trim().Length > 0 ? txtUsername.Text.Trim() : "kullanici";
+
+        using var dialog = new SaveFileDialog
+        {
+            Title = "Sohbet geçmişini kaydet",
+            Filter = "Metin dosyası (*.txt)|*.txt",
+            FileName = _historyService.CreateDefaultFileName(username)
+        };
+
+        if (dialog.ShowDialog(this) != DialogResult.OK)
+        {
+            return;
+        }
+
+        try
+        {
+            _historyService.Save(dialog.FileName, username, rtbMessages.Lines);
+            MessageBox.Show($"Sohbet geçmişi kaydedildi:\n{dialog.FileName}", "Kaydedildi",
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            MessageBox.Show($"Dosya kaydedilemedi.\n\nAyrıntı: {ex.Message}", "Kaydetme Hatası",
+                MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }
 
